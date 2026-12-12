@@ -24,8 +24,7 @@ M = [
          ("Batterie","72 V / 35 Ah (≈ 2,5 kWh), IP67"),("Poids","59 kg"),("Freins","Hydrauliques 4 pistons AV/AR"),
          ("Suspensions","Fourche inversée réglable"),("Cadre","Aluminium"),("Permis","AM (ex-BSR) dès 14 ans")],
   colors="Noir/Rouge, Noir/Jaune, Noir/Violet, Argent/Violet",
-  imgs=["moto-electrique-noire-violet-79bike-l1eb_jpg.jpg?v=1780352681","moto-electrique-argent-violet-79bike-l1eb_jpg.jpg?v=1780352713",
-        "moto-electrique-noire-jaune-79bike-l1eb_jpg.jpg?v=1780352714","moto-electrique-noire-rouge-79bike-l1eb_jpg.jpg?v=1780352714"]),
+  imgs=["https://79bike.com/cdn/shop/files/DSC00124.jpg?v=1729247187&width=1600","https://79bike.com/cdn/shop/files/DSC00023.jpg?v=1729247187&width=1200","https://79bike.com/cdn/shop/files/DSC00047.jpg?v=1729247187&width=1200","https://79bike.com/cdn/shop/files/DSC00165.jpg?v=1729247187&width=1200"]),
  dict(slug="falcon-gt", name="Falcon GT L1e-B", fam="Falcon", tag="Homologuée route", handle="79bike-falcon-gt-16000w",
   pitch="Le modèle le plus puissant de la gamme : 16 000 W et 610 N·m en mode off-road, homologuée L1e-B pour la route.",
   usage="Route à 45 km/h (L1e-B). Mode off-road jusqu'à 95 km/h réservé aux terrains privés.",
@@ -84,6 +83,7 @@ M = [
   imgs=["https://79bike.com/cdn/shop/files/main-9.jpg","https://79bike.com/cdn/shop/files/main-3-t.jpg","https://79bike.com/cdn/shop/files/main-2-t.jpg","https://79bike.com/cdn/shop/files/main-13.jpg"]),
 ]
 
+KEYS = {'falcon-pro-off-road': [('10 kW', 'puissance crête'), ('59 kg', 'poids'), ('120 km', 'autonomie max')], 'falcon-pro-l1e-b': [('45 km/h', 'sur route, permis AM'), ('10 kW', 'en mode terrain privé'), ('59 kg', 'poids')], 'falcon-gt': [('16 kW', 'puissance crête'), ('610 N·m', 'couple'), ('69 kg', 'poids')], 'falcon-lite': [('8 kW', 'puissance crête'), ('63 kg', 'poids'), ('80 km', 'autonomie max')], 'lynx': [('12 kW', 'moteur central'), ('40 Ah', 'batterie 72 V'), ('90 km/h', 'vitesse max')], 'lynx-l1e-b': [('45 km/h', 'sur route, permis AM'), ('12 kW', 'en mode terrain privé'), ('40 Ah', 'batterie 72 V')], 'viper-s': [('3,5 kW', 'moteur'), ('48 V', 'batterie 25 Ah'), ('Ados', 'pensée pour débuter')], 'y-volt-surge-v': [('35 kW', 'puissance crête'), ('948 N·m', 'couple'), ('110 km/h', 'vitesse max')]}
 E = html.escape
 def IU(u): return u if u.startswith("http") else CDN + u
 LOGO = "https://79bike.com/cdn/shop/files/3_f8f27d92-c455-4565-a186-3fe73eff6633_x44@2x.png?v=1723309651"
@@ -91,6 +91,10 @@ LOGO = "https://79bike.com/cdn/shop/files/3_f8f27d92-c455-4565-a186-3fe73eff6633
 def utm(url, content):
     sep = "&" if "?" in url else "?"
     return f"{url}{sep}utm_source=79bike-france&utm_medium=referral&utm_campaign=site-vitrine&utm_content={content}"
+
+def cat(m):
+    t = m["tag"]
+    return "route" if "route" in t else ("perf" if "perf" in t else "terrain")
 
 def page(title, desc, body, path, depth=0, jsonld=None):
     r = "../" * depth
@@ -107,165 +111,196 @@ def page(title, desc, body, path, depth=0, jsonld=None):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/style.css">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {ld}
 </head>
 <body>
+<a class="skip" href="#contenu">Aller au contenu</a>
 <header class="top">
-  <a class="brand" href="{r}index.html" aria-label="Accueil 79Bike France"><img class="logo" src="{LOGO}" alt="79Bike"><span class="fr">France</span></a>
-  <nav>
+  <a class="brand" href="{r}index.html" aria-label="79Bike France, accueil"><img src="{LOGO}" alt="79Bike"><span>France</span></a>
+  <nav aria-label="Navigation principale">
     <a href="{r}index.html#gamme">La gamme</a>
-    <a href="{r}index.html#choisir">Choisir</a>
-    <a href="{r}index.html#acheter">Où acheter</a>
-    <a class="btn sm" href="{utm(ROD + '/motos', 'header')}">Acheter</a>
+    <a href="{r}index.html#choisir">Route ou terrain</a>
+    <a href="{r}index.html#acheter">Acheter</a>
+    <a class="pro" href="{utm(ROD + '/b2b', 'header')}">Espace pro</a>
   </nav>
 </header>
-<main>
+<main id="contenu">
 {body}
 </main>
 <footer class="foot">
-  <div class="wrap fcols">
-    <div>
-      <p class="brand small"><img class="logo" src="{LOGO}" alt="79Bike"><span class="fr">France</span></p>
-      <p>Site d'information sur la gamme 79Bike en France, édité par <strong>Ride On Distribution</strong> (R.O.D GROUP SAS), distributeur officiel 79Bike pour la France, l'Espagne et le Portugal.</p>
+  <div class="fwrap">
+    <div class="fbrand">
+      <img src="{LOGO}" alt="79Bike">
+      <p>Site consacré à la gamme 79Bike en France, édité par Ride On Distribution, distributeur officiel 79Bike en France, en Espagne et au Portugal.</p>
     </div>
     <div>
-      <p class="fh">Acheter &amp; services</p>
+      <p class="fh">Acheter</p>
       <a href="{utm(ROD + '/motos', 'footer')}">Toutes les motos</a>
       <a href="{utm(ROD + '/pieces/79bike', 'footer')}">Pièces d'origine 79Bike</a>
-      <a href="{utm(ROD + '/sav', 'footer')}">SAV &amp; atelier</a>
-      <a href="{utm(ROD + '/b2b', 'footer')}">Espace professionnels</a>
+      <a href="{utm(ROD + '/sav', 'footer')}">SAV et atelier</a>
     </div>
     <div>
-      <p class="fh">Infos</p>
-      <a href="{utm(ROD + '/contact', 'footer')}">Contact</a>
+      <p class="fh">Contact</p>
+      <a href="{utm(ROD + '/contact', 'footer')}">Demander un essai</a>
+      <a href="{utm(ROD + '/b2b', 'footer')}">Devenir revendeur</a>
       <a href="{r}mentions-legales.html">Mentions légales</a>
     </div>
   </div>
-  <p class="wrap legal">79Bike, Falcon, Lynx, Viper et Y-VOLT sont des marques de leur propriétaire. Caractéristiques annoncées par le constructeur, données à titre indicatif. Les modes off-road / terrain sont réservés aux terrains privés et circuits fermés.</p>
+  <p class="fine">79Bike, Falcon, Lynx, Viper et Y-VOLT sont des marques de leur propriétaire. Caractéristiques annoncées par le constructeur, à titre indicatif. Les modes terrain sont réservés aux terrains privés et circuits fermés.</p>
 </footer>
 </body>
 </html>
 """
 
-def card(m):
-    return f"""<a class="card" href="modeles/{m['slug']}.html">
-  <div class="cimg"><img src="{IU(m['imgs'][0])}" alt="{E(m.get('brand','79Bike'))} {E(m['name'])}" loading="lazy"></div>
-  <div class="cbody"><span class="pill {'road' if 'route' in m['tag'] else ('perf' if 'perf' in m['tag'] else 'off')}">{E(m['tag'])}</span>
-  <h3>{E(m.get('brand','79Bike'))} {E(m['name'])}</h3><p>{E(m['pitch'])}</p><span class="more">Découvrir →</span></div>
-</a>"""
-
-def spec(m, key):
-    for k, v in m["specs"]:
-        if k == key: return v
-    return "—"
+def row(m, i):
+    k = KEYS[m["slug"]]
+    figs = "".join(f"<div><dt>{E(b)}</dt><dd>{E(l)}</dd></div>" for b, l in k)
+    side = "flip" if i % 2 else ""
+    return f"""<article class="bike {side}" data-cat="{cat(m)}">
+  <a class="bimg" href="modeles/{m['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{IU(m['imgs'][0])}" alt="" loading="lazy"></a>
+  <div class="btxt">
+    <p class="tag t-{cat(m)}">{E(m['tag'])}</p>
+    <h3><a href="modeles/{m['slug']}.html"><span class="bb">{E(m.get('brand','79Bike'))}</span> {E(m['name'])}</a></h3>
+    <p class="pitch">{E(m['pitch'])}</p>
+    <dl class="figs">{figs}</dl>
+    <a class="link" href="modeles/{m['slug']}.html">Voir la fiche {E(m['name'])}</a>
+  </div>
+</article>"""
 
 def home():
-    cards = "\n".join(card(m) for m in M)
-    rows = "".join(
-        f"<tr><th><a href='modeles/{m['slug']}.html'>{E(m['name'])}</a></th><td>{E(m['tag'])}</td>"
-        f"<td>{E(spec(m,'Moteur') if spec(m,'Moteur')!='—' else spec(m,'Mode off-road (terrain privé)'))}</td>"
-        f"<td>{E(spec(m,'Batterie'))}</td><td>{E(spec(m,'Poids'))}</td></tr>" for m in M)
+    rows = "\n".join(row(m, i) for i, m in enumerate(M))
     body = f"""
 <section class="hero">
-  <img class="hbg" src="{IU(M[0]['imgs'][0])}" alt="">
-  <div class="wrap htxt">
-    <p class="kicker">Motos électriques tout-terrain &amp; homologuées</p>
-    <h1>La gamme <span class="acc">79Bike</span> en France</h1>
-    <p class="lead">Falcon, Lynx, Viper S et Y-VOLT Surge V : découvrez toutes les motos électriques de la gamme 79Bike, leurs caractéristiques et la version qui vous correspond, route ou terrain.</p>
-    <div class="ctas"><a class="btn" href="#gamme">Voir la gamme</a>
-    <a class="btn ghost" href="{utm(ROD + '/motos', 'hero')}">Acheter chez le distributeur officiel</a></div>
+  <div class="plate" aria-hidden="true"><span>79</span></div>
+  <img class="hbike" src="assets/falcon-pro-hero.png" alt="79Bike Falcon Pro noire et violette">
+  <div class="htxt">
+    <h1>Toute la gamme 79Bike, en&nbsp;France.</h1>
+    <p>Falcon, Lynx, Viper S et Y-VOLT Surge V : les motos électriques 79Bike, en version terrain ou homologuée route dès 14 ans.</p>
+    <div class="ctas">
+      <a class="btn" href="#gamme">Découvrir les {len(M)} modèles</a>
+      <a class="btn line" href="{utm(ROD + '/motos', 'hero')}">Acheter chez Ride On Distribution</a>
+    </div>
   </div>
 </section>
 
-<section class="band">
-  <div class="wrap stats">
-    <div><b>{len(M)}</b><span>modèles</span></div>
-    <div><b>jusqu'à 35 kW</b><span>avec la Y-VOLT Surge V</span></div>
-    <div><b>3 versions L1e-B</b><span>homologuées route</span></div>
-    <div><b>dès 14 ans</b><span>avec le permis AM (L1e-B)</span></div>
+<section class="strip" aria-label="En bref">
+  <p><b>Distributeur officiel</b> Ride On Distribution, France, Espagne, Portugal</p>
+  <p><b>Garantie 2 ans</b> moto, 1 an batterie</p>
+  <p><b>Essai</b> sur rendez-vous près de Toulouse et à Barcelone</p>
+</section>
+
+<section id="gamme" class="range">
+  <div class="rhead">
+    <h2>La gamme</h2>
+    <div class="filter" role="group" aria-label="Filtrer les modèles">
+      <button type="button" aria-pressed="true" data-f="all">Tous</button>
+      <button type="button" aria-pressed="false" data-f="route">Homologuées route</button>
+      <button type="button" aria-pressed="false" data-f="terrain">Terrain</button>
+      <button type="button" aria-pressed="false" data-f="perf">Haute performance</button>
+    </div>
+  </div>
+  <div class="bikes">{rows}</div>
+</section>
+
+<section id="choisir" class="choose">
+  <h2>Route ou terrain ?</h2>
+  <div class="cols">
+    <div>
+      <h3>Vous voulez rouler sur route</h3>
+      <p>Prenez une version homologuée L1e-B : Falcon Pro, Falcon GT ou Lynx. Carte grise, plaque et assurance comme un 50 cm³, conduite dès 14 ans avec le permis AM, à 45 km/h. Le mode terrain reste disponible, uniquement sur terrain privé.</p>
+    </div>
+    <div>
+      <h3>Vous roulez sur terrain privé</h3>
+      <p>La Viper S et la Falcon Lite pour débuter, la Falcon Pro Off-Road pour ses 59 kg, la Lynx pour son moteur central 12 kW, la Falcon GT et la Y-VOLT Surge V quand vous voulez de la puissance.</p>
+    </div>
   </div>
 </section>
 
-<section id="gamme" class="wrap sec">
-  <h2>Toute la gamme 79Bike</h2>
-  <p class="sub">Les familles Falcon et Lynx en version tout-terrain ou homologuée L1e-B, la Viper S pour débuter et la Y-VOLT Surge V pour la haute performance.</p>
-  <div class="grid">{cards}</div>
-</section>
-
-<section id="choisir" class="wrap sec">
-  <h2>Quelle 79Bike choisir ?</h2>
-  <div class="two">
-    <div class="box"><h3>Vous voulez rouler sur route</h3>
-    <p>Choisissez une version <strong>homologuée L1e-B</strong> : Falcon Pro L1e-B, Falcon GT L1e-B ou Lynx L1e-B. Carte grise, plaque, assurance, et conduite <strong>dès 14 ans avec le permis AM</strong>, à 45 km/h. Le mode off-road reste disponible, uniquement sur terrain privé.</p></div>
-    <div class="box"><h3>Vous roulez uniquement sur terrain</h3>
-    <p>Les versions <strong>tout-terrain</strong> sont faites pour le cross, l'enduro et la balade sur terrain privé : la <strong>Falcon Lite</strong> pour débuter, la <strong>Falcon Pro Off-Road</strong> pour sa légèreté (59 kg), la <strong>Lynx</strong> pour son moteur central 12 kW et sa batterie 40 Ah, la <strong>Viper S</strong> pour les débutants et les ados, la <strong>Y-VOLT Surge V</strong> pour la très haute performance.</p></div>
+<section id="acheter" class="buy">
+  <div class="bcol">
+    <h2>Acheter une 79Bike</h2>
+    <p>En France, les motos 79Bike sont vendues par Ride On Distribution, distributeur officiel. Livraison depuis la France, garantie 2 ans, atelier SAV à Le Cuing (Toulouse Sud), pièces d'origine et essai sur rendez-vous.</p>
+    <div class="ctas">
+      <a class="btn" href="{utm(ROD + '/motos', 'acheter')}">Voir les prix et commander</a>
+      <a class="btn line" href="{utm(ROD + '/contact', 'essai')}">Réserver un essai</a>
+    </div>
   </div>
-  <div class="tbl"><table>
-    <thead><tr><th>Modèle</th><th>Usage</th><th>Puissance</th><th>Batterie</th><th>Poids</th></tr></thead>
-    <tbody>{rows}</tbody></table></div>
-</section>
-
-<section id="acheter" class="wrap sec">
-  <h2>Où acheter une 79Bike en France ?</h2>
-  <div class="two">
-    <div class="box hi"><h3>Particuliers</h3>
-    <p>Les motos 79Bike sont vendues en France par <strong>Ride On Distribution</strong>, distributeur officiel : livraison depuis la France, garantie 2 ans (batterie 1 an), atelier SAV à Toulouse Sud (Le Cuing), essais sur rendez-vous et pièces d'origine.</p>
-    <a class="btn" href="{utm(ROD + '/motos', 'acheter-particulier')}">Voir les prix et commander</a>
-    <a class="btn ghost" href="{utm(ROD + '/contact', 'acheter-essai')}">Réserver un essai</a></div>
-    <div class="box"><h3>Professionnels &amp; revendeurs</h3>
-    <p>Vous êtes concessionnaire, magasin moto ou loueur et souhaitez intégrer le réseau 79Bike en France, en Espagne ou au Portugal ? Toutes les demandes professionnelles sont traitées par Ride On Distribution.</p>
-    <a class="btn" href="{utm(ROD + '/b2b', 'acheter-b2b')}">Devenir revendeur</a></div>
+  <div class="bcol pro">
+    <h2>Vous êtes professionnel ?</h2>
+    <p>Concession, magasin moto, loueur : pour vendre 79Bike en France, en Espagne ou au Portugal, faites votre demande auprès de Ride On Distribution.</p>
+    <a class="btn dark" href="{utm(ROD + '/b2b', 'b2b')}">Devenir revendeur</a>
   </div>
 </section>
+
+<script>
+(function(){{
+  var btns=document.querySelectorAll('.filter button'),bikes=document.querySelectorAll('.bike');
+  btns.forEach(function(b){{b.addEventListener('click',function(){{
+    var f=b.dataset.f;
+    btns.forEach(function(x){{x.setAttribute('aria-pressed',x===b?'true':'false')}});
+    bikes.forEach(function(k){{k.hidden=!(f==='all'||k.dataset.cat===f)}});
+  }})}});
+}})();
+</script>
 """
     ld = {"@context":"https://schema.org","@type":"ItemList","name":"Gamme 79Bike",
           "itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}/modeles/{m['slug']}.html","name":f"{m.get('brand','79Bike')} {m['name']}"} for i,m in enumerate(M)]}
-    return page("79Bike France — toute la gamme de motos électriques 79Bike",
-                "Découvrez toute la gamme 79Bike en France : Falcon Pro, Falcon GT, Falcon Lite, Lynx, Viper S, Y-VOLT Surge V, en version tout-terrain ou homologuée L1e-B (permis AM dès 14 ans).",
+    return page("79Bike France : toute la gamme de motos électriques 79Bike",
+                f"Toute la gamme 79Bike en France : Falcon Pro, Falcon GT, Falcon Lite, Lynx, Viper S, Y-VOLT Surge V. Versions terrain ou homologuées L1e-B, permis AM dès 14 ans.",
                 body, "", 0, ld)
 
 def model(m):
+    full = f"{m.get('brand','79Bike')} {m['name']}"
     others = "".join(f"<a href='{o['slug']}.html'>{E(o.get('brand','79Bike'))} {E(o['name'])}</a>" for o in M if o is not m)
-    specs = "".join(f"<tr><th>{E(k)}</th><td>{E(v)}</td></tr>" for k, v in m["specs"])
-    gal = "".join(f"<img src='{IU(u)}' alt='{E(m.get('brand','79Bike'))} {E(m['name'])}, vue {i+1}' loading='lazy'>" for i, u in enumerate(m["imgs"][1:]))
+    specs = "".join(f"<tr><th scope='row'>{E(k)}</th><td>{E(v)}</td></tr>" for k, v in m["specs"])
+    gal = "".join(f"<img src='{IU(u)}' alt='{E(full)}, vue {i+2}' loading='lazy'>" for i, u in enumerate(m["imgs"][1:]))
+    figs = "".join(f"<div><dt>{E(b)}</dt><dd>{E(l)}</dd></div>" for b, l in KEYS[m["slug"]])
     buy = utm(f"{ROD}/product/{m['handle']}", m["slug"]) if m.get("handle") else utm(ROD + "/contact", m["slug"] + "-prix")
+    buylabel = "Voir le prix et commander" if m.get("handle") else "Demander le prix"
     body = f"""
-<section class="wrap mhead">
-  <div class="mimg"><img src="{IU(m['imgs'][0])}" alt="{E(m.get('brand','79Bike'))} {E(m['name'])}"></div>
-  <div class="mtxt">
-    <p class="crumb"><a href="../index.html#gamme">Gamme 79Bike</a> / {E(m['fam'])}</p>
-    <span class="pill {'road' if 'route' in m['tag'] else ('perf' if 'perf' in m['tag'] else 'off')}">{E(m['tag'])}</span>
-    <h1>{E(m.get('brand','79Bike'))} {E(m['name'])}</h1>
-    <p class="lead">{E(m['pitch'])}</p>
+<section class="mhero">
+  <div class="mtop">
+    <a class="back" href="../index.html#gamme">Toute la gamme</a>
+    <p class="tag t-{cat(m)}">{E(m['tag'])}</p>
+    <h1><span class="bb">{E(m.get('brand','79Bike'))}</span> {E(m['name'])}</h1>
+  </div>
+  <div class="mimg"><img src="{IU(m['imgs'][0])}" alt="{E(full)}"></div>
+  <div class="mside">
+    <p class="pitch">{E(m['pitch'])}</p>
+    <dl class="figs">{figs}</dl>
     <p class="usage">{E(m['usage'])}</p>
-    <p><strong>Coloris :</strong> {E(m['colors'])}</p>
-    <div class="ctas"><a class="btn" href="{buy}">Voir le prix et commander</a>
-    <a class="btn ghost" href="{utm(ROD + '/contact', m['slug'] + '-essai')}">Demander un essai</a></div>
-    <p class="note">Vente, livraison et garantie assurées par Ride On Distribution, distributeur officiel 79Bike.</p>
+    <p class="colors">Coloris : {E(m['colors'])}</p>
+    <div class="ctas">
+      <a class="btn" href="{buy}">{buylabel}</a>
+      <a class="btn line" href="{utm(ROD + '/contact', m['slug'] + '-essai')}">Demander un essai</a>
+    </div>
+    <p class="note">Vente, livraison et garantie par Ride On Distribution, distributeur officiel 79Bike.</p>
   </div>
 </section>
-<section class="wrap sec">
+<section class="mspecs">
   <h2>Fiche technique</h2>
-  <div class="tbl"><table class="specs"><tbody>{specs}</tbody></table></div>
-  <p class="sub small">Caractéristiques annoncées par le constructeur. L'autonomie dépend du mode, du terrain et du poids du pilote.</p>
+  <table><tbody>{specs}</tbody></table>
+  <p class="note">Caractéristiques annoncées par le constructeur. L'autonomie dépend du mode, du terrain et du poids du pilote.</p>
 </section>
-{f'<section class="wrap sec"><h2>Galerie</h2><div class="gal">{gal}</div></section>' if gal else ''}
-<section class="wrap sec">
-  <div class="box hi center"><h3>Prête à rouler en France</h3>
-  <p>Livraison depuis la France, garantie 2 ans (batterie 1 an), atelier SAV et pièces d'origine chez Ride On Distribution.</p>
-  <a class="btn" href="{buy}">Commander la {E(m['name'])}</a></div>
+{f'<section class="mgal" aria-label="Galerie">{gal}</section>' if gal else ''}
+<section class="mbuy">
+  <h2>La {E(m['name'])}, prête à rouler en France</h2>
+  <p>Livraison depuis la France, garantie 2 ans (batterie 1 an), atelier SAV et pièces d'origine.</p>
+  <a class="btn" href="{buy}">{buylabel}</a>
 </section>
-<section class="wrap sec others"><h2>Les autres 79Bike</h2><div class="olinks">{others}</div></section>
+<nav class="others" aria-label="Autres modèles"><h2>Les autres modèles</h2><div>{others}</div></nav>
 """
-    ld = {"@context":"https://schema.org","@type":"Product","name":f"{m.get('brand','79Bike')} {m['name']}","brand":{"@type":"Brand","name":"79Bike"},
+    ld = {"@context":"https://schema.org","@type":"Product","name":full,"brand":{"@type":"Brand","name":m.get('brand','79Bike')},
           "description":m["pitch"],"image":[IU(u) for u in m["imgs"]],"url":f"{SITE}/modeles/{m['slug']}.html"}
-    return page(f"{m.get('brand','79Bike')} {m['name']} — caractéristiques et achat en France",
-                f"{m.get('brand','79Bike')} {m['name']} : {m['pitch']}", body, f"modeles/{m['slug']}.html", 1, ld)
+    return page(f"{full} : fiche technique et achat en France", f"{full} : {m['pitch']}", body, f"modeles/{m['slug']}.html", 1, ld)
 
 def legal():
-    body = f"""<section class="wrap sec prose">
+    body = f"""<section class="prose">
 <h1>Mentions légales</h1>
 <h3>Éditeur du site</h3>
 <p>R.O.D GROUP SAS, nom commercial Ride On Distribution<br>22 rue de la Carrère, 31210 Le Cuing, France<br>
