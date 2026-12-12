@@ -211,3 +211,7 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 .figs.light{border-top-color:#d7dade}
 .figs.light dd{color:var(--mute)}
 @media (max-width:1000px){.feat{grid-template-columns:1fr}.feat img{max-height:560px}}
+.feat.flip img{order:2}
+.feat + .feat{border-top:1px solid #e3e5e8}
+.mgal img.real{object-fit:cover;background:none}
+@media (max-width:1000px){.feat.flip img{order:0}}

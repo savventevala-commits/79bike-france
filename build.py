@@ -195,6 +195,7 @@ def panel(m, i):
 
 def home():
     GT = next(x for x in M if x["slug"]=="falcon-gt")
+    LX = next(x for x in M if x["slug"]=="lynx-l1e-b")
     tabs = "".join(
         f"<button role='tab' id='t-{m['slug']}' aria-controls='p-{m['slug']}' aria-selected='{'true' if i==0 else 'false'}' tabindex='{0 if i==0 else -1}' data-cat='{cat(m)}'>"
         f"<span class='tn'>{E(m['name'])}</span><span class='tk'>{E(m['tag'])}</span></button>" for i, m in enumerate(M))
@@ -230,6 +231,25 @@ def home():
     <div class="ctas">
       <a class="btn" href="{buy_url(GT)}">Voir le prix et commander</a>
       <a class="btn ghost" href="modeles/falcon-gt.html">Fiche technique</a>
+    </div>
+    <p class="note">Photo prise chez Ride On Distribution. Essai possible sur rendez-vous.</p>
+  </div>
+</section>
+
+<section class="feat flip">
+  <img src="assets/img/lynx-l1e-b-showroom.webp" alt="79Bike Lynx L1e-B homologuée violette dans le showroom Ride On Distribution" loading="lazy">
+  <div class="fin">
+    <p class="kind k-route">Homologuée route L1e-B</p>
+    <h2>Lynx L1e-B, équipée pour la route</h2>
+    <p>Phare LED homologué, clignotants, rétroviseurs et support de plaque de série. Sur route, 45&nbsp;km/h avec le permis AM dès 14&nbsp;ans. Sur terrain privé, son moteur central monte à 12&nbsp;kW.</p>
+    <dl class="figs light">
+      <div><dt>12 kW</dt><dd>en mode terrain privé</dd></div>
+      <div><dt>410 N·m</dt><dd>couple</dd></div>
+      <div><dt>72 V 40 Ah</dt><dd>batterie LG</dd></div>
+    </dl>
+    <div class="ctas">
+      <a class="btn" href="{buy_url(LX)}">Voir le prix et commander</a>
+      <a class="btn ghost" href="modeles/lynx-l1e-b.html">Fiche technique</a>
     </div>
     <p class="note">Photo prise chez Ride On Distribution. Essai possible sur rendez-vous.</p>
   </div>
@@ -333,6 +353,8 @@ def model(m):
     full = fullname(m)
     specs = "".join(f"<tr><th scope='row'>{E(k)}</th><td>{E(v)}</td></tr>" for k, v in m["specs"])
     gal = "".join(f"<img src='{IU(u)}' alt='{E(full)}, vue {i+2}' loading='lazy'>" for i, u in enumerate(m["imgs"][1:]))
+    if m["slug"] in ("falcon-gt", "lynx-l1e-b"):
+        gal = f"<img class='real' src='../assets/img/{m['slug']}-showroom.webp' alt='{E(full)} dans le showroom Ride On Distribution' loading='lazy'>" + gal
     figs = "".join(f"<div><dt>{E(b)}</dt><dd>{E(l)}</dd></div>" for b, l in KEYS[m["slug"]])
     others = "".join(f"<a class='oc' href='{o['slug']}.html'><img src='../assets/img/cut-{o['slug']}.webp' alt='' loading='lazy'><span>{E(fullname(o))}</span><small>{E(o['tag'])}</small></a>" for o in M if o is not m)
     body = f"""
