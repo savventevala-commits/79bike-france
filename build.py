@@ -84,6 +84,11 @@ M = [
 ]
 
 KEYS = {'falcon-pro-off-road': [('10 kW', 'puissance crête'), ('59 kg', 'poids'), ('120 km', 'autonomie max')], 'falcon-pro-l1e-b': [('45 km/h', 'sur route, permis AM'), ('10 kW', 'en mode terrain privé'), ('59 kg', 'poids')], 'falcon-gt': [('16 kW', 'puissance crête'), ('610 N·m', 'couple'), ('69 kg', 'poids')], 'falcon-lite': [('8 kW', 'puissance crête'), ('63 kg', 'poids'), ('80 km', 'autonomie max')], 'lynx': [('12 kW', 'moteur central'), ('40 Ah', 'batterie 72 V'), ('90 km/h', 'vitesse max')], 'lynx-l1e-b': [('45 km/h', 'sur route, permis AM'), ('12 kW', 'en mode terrain privé'), ('40 Ah', 'batterie 72 V')], 'viper-s': [('3,5 kW', 'moteur'), ('48 V', 'batterie 25 Ah'), ('Ados', 'pensée pour débuter')], 'y-volt-surge-v': [('35 kW', 'puissance crête'), ('948 N·m', 'couple'), ('110 km/h', 'vitesse max')]}
+ORG = {"@context":"https://schema.org","@type":"MotorcycleDealer","name":"Ride On Distribution","legalName":"R.O.D GROUP SAS",
+  "url":"https://www.rideondistribution.com","description":"Distributeur officiel 79Bike et Y-VOLT en France, en Espagne et au Portugal : vente de motos électriques, pièces d'origine, atelier SAV.",
+  "address":{"@type":"PostalAddress","streetAddress":"22 rue de la Carrère","postalCode":"31210","addressLocality":"Le Cuing","addressCountry":"FR"},
+  "email":"contact@rideondistribution.com","brand":[{"@type":"Brand","name":"79Bike"},{"@type":"Brand","name":"Y-VOLT"}],
+  "areaServed":["FR","ES","PT"]}
 E = html.escape
 def IU(u): return u if u.startswith("http") else CDN + u
 LOGO = "https://79bike.com/cdn/shop/files/3_f8f27d92-c455-4565-a186-3fe73eff6633_x44@2x.png?v=1723309651"
@@ -103,7 +108,7 @@ def buy_url(m):
     return utm(f"{ROD}/product/{m['handle']}", m["slug"]) if m.get("handle") else utm(ROD + "/contact", m["slug"] + "-prix")
 
 def buy_label(m):
-    return "Voir le prix et commander" if m.get("handle") else "Demander le prix"
+    return "Acheter chez Ride On Distribution" if m.get("handle") else "Demander le prix à Ride On Distribution"
 
 def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
     r = "../" * depth
@@ -128,6 +133,7 @@ def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
 <link rel="stylesheet" href="{r}assets/style.css">
 <link rel="icon" href="{r}assets/favicon.svg" type="image/svg+xml">
 {ld}
+<script type="application/ld+json">{json.dumps(ORG, ensure_ascii=False)}</script>
 </head>
 <body class="{cls}">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -135,8 +141,8 @@ def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
   <a class="brand" href="{r}index.html" aria-label="79Bike France, accueil"><img src="{r}assets/img/logo-79bike.png" alt="79Bike" width="394" height="88"><span>France</span></a>
   <nav aria-label="Navigation principale">
     <a href="{r}index.html#gamme">Modèles</a>
-    <a href="{r}index.html#usages">Route ou terrain</a>
-    <a href="{r}index.html#services">Services</a>
+    <a href="{r}pieces/">Pièces</a>
+    <a href="{r}entretien/">Entretien</a>
     <a href="{r}index.html#custom">Custom</a>
     <a href="{utm(ROD + '/b2b', 'header')}">Revendeurs</a>
     <a class="hbtn" href="{utm(ROD + '/motos', 'header')}">Acheter</a>
@@ -159,7 +165,9 @@ def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
       <p class="fh">Acheter</p>
       <a href="{utm(ROD + '/motos', 'footer')}">Toutes les motos</a>
       <a href="{utm(ROD + '/contact', 'footer')}">Réserver un essai</a>
-      <a href="{utm(ROD + '/pieces/79bike', 'footer')}">Pièces d'origine</a>
+      <a href="{r}pieces/">Trouver sa pièce 79Bike</a>
+      <a href="{r}entretien/">Guides d'entretien</a>
+      <a href="{utm(ROD, 'footer-home')}">Ride On Distribution, distributeur officiel</a>
       <a href="{utm(ROD + '/sav', 'footer')}">SAV et atelier</a>
       <a href="{r}index.html#custom">Peinture custom et montage</a>
     </div>
@@ -418,13 +426,18 @@ def model(m):
 
 {f'<section class="mgal" aria-label="Galerie"><h2>En images</h2><div>{gal}</div></section>' if gal else ''}
 
+<section class="mparts"><div><h2>Pièces et entretien</h2><p>Pièces d'origine pour la {E(m['name'])} chez Ride On Distribution, et guides d'entretien pas à pas.</p></div><div class="ctas"><a class="btn" href="../pieces/#{m['slug']}">Pièces {E(m['name'])}</a><a class="btn ghost" href="../entretien/">Guides d'entretien</a></div></section>
+
 <section class="mothers"><h2>Les autres modèles</h2><div class="orow">{others}</div></section>
 
 <div class="sticky"><span>{E(full)}</span><a class="btn" href="{buy_url(m)}">{buy_label(m)}</a></div>
 """
     ld = {"@context":"https://schema.org","@type":"Product","name":full,"brand":{"@type":"Brand","name":m.get('brand','79Bike')},
-          "description":m["pitch"],"image":[f"{SITE}/assets/img/cut-{m['slug']}.webp"]+[IU(u) for u in m["imgs"][1:]],"url":f"{SITE}/modeles/{m['slug']}.html"}
+          "description":m["pitch"],"image":[f"{SITE}/assets/img/cut-{m['slug']}.webp"]+[IU(u) for u in m["imgs"][1:]],"url":f"{SITE}/modeles/{m['slug']}.html",
+          "offers":{"@type":"Offer","url":(f"{ROD}/product/{m['handle']}" if m.get("handle") else ROD + "/contact"),"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Ride On Distribution","url":"https://www.rideondistribution.com"}}}
     return page(f"{full} : fiche technique et achat en France", f"{full} : {m['pitch']}", body, f"modeles/{m['slug']}.html", 1, ld, "model")
+
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages_extra.py")).read())
 
 def legal():
     body = f"""<section class="prose">
@@ -447,7 +460,10 @@ def main():
     open(os.path.join(OUT, "mentions-legales.html"), "w").write(legal())
     for m in M:
         open(os.path.join(OUT, "modeles", m["slug"] + ".html"), "w").write(model(m))
-    urls = [""] + [f"modeles/{m['slug']}.html" for m in M] + ["mentions-legales.html"]
+    for d, fn in (("pieces", parts_page), ("entretien", maint_page)):
+        os.makedirs(os.path.join(OUT, d), exist_ok=True)
+        open(os.path.join(OUT, d, "index.html"), "w").write(fn())
+    urls = ["", "pieces/", "entretien/"] + [f"modeles/{m['slug']}.html" for m in M] + ["mentions-legales.html"]
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
@@ -458,7 +474,9 @@ def main():
         lines.append(f"- [{m.get('brand','79Bike')} {m['name']}]({SITE}/modeles/{m['slug']}.html) : {m['tag']}. {m['pitch']}")
     lines += ["", "## Acheter et services", "- [Acheter une 79Bike en France](https://www.rideondistribution.com/fr/motos) : distributeur officiel, garantie 2 ans (batterie 1 an), livraison depuis la France",
               "- [Réserver un essai](https://www.rideondistribution.com/fr/contact) : Le Cuing (Toulouse Sud) et Sant Cugat (Barcelone)",
-              "- [Pièces d'origine 79Bike](https://www.rideondistribution.com/fr/pieces/79bike)",
+              f"- [Trouver sa pièce d'origine 79Bike par modèle]({SITE}/pieces/) : achat chez Ride On Distribution",
+              f"- [Guides d'entretien 79Bike]({SITE}/entretien/) : batterie, freins, chaîne, lavage, contrôles avant sortie",
+              "- [Pièces d'origine 79Bike chez Ride On Distribution](https://www.rideondistribution.com/fr/pieces/79bike)",
               "- [Devenir revendeur 79Bike](https://www.rideondistribution.com/fr/b2b) : France, Espagne, Portugal",
               f"- [Peinture custom et montage à la carte]({SITE}/#custom) : sur devis"]
     open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(lines) + "\n")
