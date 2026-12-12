@@ -86,3 +86,6 @@ tbody th a{color:var(--acc);text-decoration:none}
 .legal{margin-top:30px;font-size:12px!important;color:#6d7680!important}
 @media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.mhead{grid-template-columns:1fr}.gal{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){.grid,.two,.fcols{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.top nav a:not(.btn){display:none}.hero{min-height:70vh}}
+.logo{height:30px;width:auto;display:inline-block;vertical-align:middle;margin-right:10px}
+.brand{display:flex;align-items:center}
+.pill.perf{background:rgba(255,92,92,.14);color:#ff7b7b}
