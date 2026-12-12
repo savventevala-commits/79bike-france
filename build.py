@@ -451,8 +451,18 @@ def main():
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
-    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
+    open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
+    lines=["# 79Bike France", "", "> Site d'information sur la gamme de motos électriques 79Bike en France, édité par Ride On Distribution (R.O.D GROUP SAS), distributeur officiel 79Bike en France, en Espagne et au Portugal. Achats, essais et demandes revendeurs : https://www.rideondistribution.com/fr", "", "## Modèles"]
+    for m in M:
+        lines.append(f"- [{m.get('brand','79Bike')} {m['name']}]({SITE}/modeles/{m['slug']}.html) : {m['tag']}. {m['pitch']}")
+    lines += ["", "## Acheter et services", "- [Acheter une 79Bike en France](https://www.rideondistribution.com/fr/motos) : distributeur officiel, garantie 2 ans (batterie 1 an), livraison depuis la France",
+              "- [Réserver un essai](https://www.rideondistribution.com/fr/contact) : Le Cuing (Toulouse Sud) et Sant Cugat (Barcelone)",
+              "- [Pièces d'origine 79Bike](https://www.rideondistribution.com/fr/pieces/79bike)",
+              "- [Devenir revendeur 79Bike](https://www.rideondistribution.com/fr/b2b) : France, Espagne, Portugal",
+              f"- [Peinture custom et montage à la carte]({SITE}/#custom) : sur devis"]
+    open(os.path.join(OUT, "llms.txt"), "w").write("\n".join(lines) + "\n")
+
     print("ok", len(M), "modèles")
 
 if __name__ == "__main__":

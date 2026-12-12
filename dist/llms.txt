@@ -1,0 +1,20 @@
+# 79Bike France
+
+> Site d'information sur la gamme de motos électriques 79Bike en France, édité par Ride On Distribution (R.O.D GROUP SAS), distributeur officiel 79Bike en France, en Espagne et au Portugal. Achats, essais et demandes revendeurs : https://www.rideondistribution.com/fr
+
+## Modèles
+- [79Bike Falcon GT L1e-B](https://www.79bike-france.com/modeles/falcon-gt.html) : Homologuée route. Le modèle le plus puissant de la gamme : 16 000 W et 610 N·m en mode off-road, homologuée L1e-B pour la route.
+- [79Bike Falcon Pro Off-Road](https://www.79bike-france.com/modeles/falcon-pro-off-road.html) : Tout-terrain. La référence légère pour le motocross loisir et l'enduro : 59 kg, 72 V et 10 000 W pour progresser et se faire plaisir.
+- [79Bike Falcon Pro L1e-B](https://www.79bike-france.com/modeles/falcon-pro-l1e-b.html) : Homologuée route. Une seule moto pour la route et le terrain : homologuée L1e-B, permis AM dès 14 ans, et un mode off-road 10 kW pour le terrain privé.
+- [79Bike Falcon Lite](https://www.79bike-france.com/modeles/falcon-lite.html) : Tout-terrain. Le point d'entrée de la gamme Falcon : 63 kg, 8 000 W et trois modes de puissance pour débuter et progresser en tout-terrain.
+- [79Bike Lynx Off-Road](https://www.79bike-france.com/modeles/lynx.html) : Tout-terrain. Moteur central 12 000 W, 410 N·m et 120 km d'autonomie pour 66 kg : un excellent rapport performance/poids pour l'enduro et le cross.
+- [79Bike Lynx L1e-B](https://www.79bike-france.com/modeles/lynx-l1e-b.html) : Homologuée route. La Lynx homologuée : permis AM dès 14 ans, équipement route de série, et 12 000 W en mode terrain sur espace privé.
+- [79Bike Viper S](https://www.79bike-france.com/modeles/viper-s.html) : Tout-terrain. La 79Bike pour débuter : 3 500 W, batterie 48 V et selle repliable pour rouler assis ou debout, pensée pour les débutants et les ados.
+- [Y-VOLT Surge V](https://www.79bike-france.com/modeles/y-volt-surge-v.html) : Haute performance. Le haut de gamme électrique de l'écurie 79Bike : 35 kW, 948 N·m et 110 km/h, sur un cadre aluminium forgé avec suspension pneumatique.
+
+## Acheter et services
+- [Acheter une 79Bike en France](https://www.rideondistribution.com/fr/motos) : distributeur officiel, garantie 2 ans (batterie 1 an), livraison depuis la France
+- [Réserver un essai](https://www.rideondistribution.com/fr/contact) : Le Cuing (Toulouse Sud) et Sant Cugat (Barcelone)
+- [Pièces d'origine 79Bike](https://www.rideondistribution.com/fr/pieces/79bike)
+- [Devenir revendeur 79Bike](https://www.rideondistribution.com/fr/b2b) : France, Espagne, Portugal
+- [Peinture custom et montage à la carte](https://www.79bike-france.com/#custom) : sur devis
