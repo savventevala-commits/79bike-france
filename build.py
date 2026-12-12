@@ -8,6 +8,16 @@ CDN = "https://cdn.shopify.com/s/files/1/0981/5814/9979/files/"
 SITE = "https://www.79bike-france.com"
 
 M = [
+ dict(slug="falcon-gt", name="Falcon GT L1e-B", fam="Falcon", tag="Homologuée route", handle="79bike-falcon-gt-16000w",
+  pitch="Le modèle le plus puissant de la gamme : 16 000 W et 610 N·m en mode off-road, homologuée L1e-B pour la route.",
+  usage="Route à 45 km/h (L1e-B). Mode off-road jusqu'à 95 km/h réservé aux terrains privés.",
+  specs=[("Catégorie","L1e-B (cyclomoteur)"),("Moteur","16 000 W crête"),("Couple","610 N·m"),("Batterie","72 V / 40 Ah (≈ 2,9 kWh), IP67"),
+         ("Charge","3 à 4 h"),("Vitesse","45 km/h route · 95 km/h off-road (terrain privé)"),("Autonomie","Jusqu'à 120 km selon usage"),
+         ("Poids","69 kg batterie incluse"),("Hauteur de selle","820 mm"),("Freins","Disques 220 mm AV/AR"),
+         ("Fourche","FastAce réglable (précharge, détente, compression)"),("Pneus","AV 70/100-19 · AR 90/90-18")],
+  colors="Coloris selon disponibilité",
+  imgs=["FalconGT_72V40AHElectricDirtBike_1600x_b4564126-83ca-4768-8396-b21e8c70681b.webp?v=1782599393",
+        "22ea0211722a2d923b16beb32d4cad6_1_8e78dd2e-2f0e-499c-8c3d-8a4543614d18.png?v=1782599392"]),
  dict(slug="falcon-pro-off-road", name="Falcon Pro Off-Road", fam="Falcon", tag="Tout-terrain", handle="falcon-pro-offroad",
   pitch="La référence légère pour le motocross loisir et l'enduro : 59 kg, 72 V et 10 000 W pour progresser et se faire plaisir.",
   usage="Terrain privé et circuit uniquement (non homologuée route).",
@@ -25,16 +35,6 @@ M = [
          ("Suspensions","Fourche inversée réglable"),("Cadre","Aluminium"),("Permis","AM (ex-BSR) dès 14 ans")],
   colors="Noir/Rouge, Noir/Jaune, Noir/Violet, Argent/Violet",
   imgs=["https://79bike.com/cdn/shop/files/DSC00124.jpg?v=1729247187&width=1600","https://79bike.com/cdn/shop/files/DSC00023.jpg?v=1729247187&width=1200","https://79bike.com/cdn/shop/files/DSC00047.jpg?v=1729247187&width=1200","https://79bike.com/cdn/shop/files/DSC00165.jpg?v=1729247187&width=1200"]),
- dict(slug="falcon-gt", name="Falcon GT L1e-B", fam="Falcon", tag="Homologuée route", handle="79bike-falcon-gt-16000w",
-  pitch="Le modèle le plus puissant de la gamme : 16 000 W et 610 N·m en mode off-road, homologuée L1e-B pour la route.",
-  usage="Route à 45 km/h (L1e-B). Mode off-road jusqu'à 95 km/h réservé aux terrains privés.",
-  specs=[("Catégorie","L1e-B (cyclomoteur)"),("Moteur","16 000 W crête"),("Couple","610 N·m"),("Batterie","72 V / 40 Ah (≈ 2,9 kWh), IP67"),
-         ("Charge","3 à 4 h"),("Vitesse","45 km/h route · 95 km/h off-road (terrain privé)"),("Autonomie","Jusqu'à 120 km selon usage"),
-         ("Poids","69 kg batterie incluse"),("Hauteur de selle","820 mm"),("Freins","Disques 220 mm AV/AR"),
-         ("Fourche","FastAce réglable (précharge, détente, compression)"),("Pneus","AV 70/100-19 · AR 90/90-18")],
-  colors="Coloris selon disponibilité",
-  imgs=["FalconGT_72V40AHElectricDirtBike_1600x_b4564126-83ca-4768-8396-b21e8c70681b.webp?v=1782599393",
-        "22ea0211722a2d923b16beb32d4cad6_1_8e78dd2e-2f0e-499c-8c3d-8a4543614d18.png?v=1782599392"]),
  dict(slug="falcon-lite", name="Falcon Lite", fam="Falcon", tag="Tout-terrain", handle="79bike-falcon-lite",
   pitch="Le point d'entrée de la gamme Falcon : 63 kg, 8 000 W et trois modes de puissance pour débuter et progresser en tout-terrain.",
   usage="Terrain privé, circuit ou espace autorisé (non homologuée route).",
@@ -194,6 +194,7 @@ def panel(m, i):
 </div>"""
 
 def home():
+    GT = next(x for x in M if x["slug"]=="falcon-gt")
     tabs = "".join(
         f"<button role='tab' id='t-{m['slug']}' aria-controls='p-{m['slug']}' aria-selected='{'true' if i==0 else 'false'}' tabindex='{0 if i==0 else -1}' data-cat='{cat(m)}'>"
         f"<span class='tn'>{E(m['name'])}</span><span class='tk'>{E(m['tag'])}</span></button>" for i, m in enumerate(M))
@@ -212,6 +213,25 @@ def home():
       <a class="btn" href="#gamme">Voir les modèles</a>
       <a class="btn ghost light" href="{utm(ROD + '/contact', 'hero-essai')}">Réserver un essai</a>
     </div>
+  </div>
+</section>
+
+<section class="feat">
+  <img src="assets/img/falcon-gt-showroom.webp" alt="79Bike Falcon GT homologuée dans le showroom Ride On Distribution" loading="lazy">
+  <div class="fin">
+    <p class="kind k-route">Homologuée route L1e-B</p>
+    <h2>Falcon GT, la plus puissante est homologuée</h2>
+    <p>Sur route, elle roule à 45&nbsp;km/h avec le permis AM, dès 14&nbsp;ans&nbsp;: carte grise, plaque et assurance comme un 50&nbsp;cm³. Sur terrain privé, son mode off-road libère 16&nbsp;kW et 610&nbsp;N·m.</p>
+    <dl class="figs light">
+      <div><dt>16 kW</dt><dd>en mode terrain privé</dd></div>
+      <div><dt>610 N·m</dt><dd>couple</dd></div>
+      <div><dt>72 V 40 Ah</dt><dd>batterie</dd></div>
+    </dl>
+    <div class="ctas">
+      <a class="btn" href="{buy_url(GT)}">Voir le prix et commander</a>
+      <a class="btn ghost" href="modeles/falcon-gt.html">Fiche technique</a>
+    </div>
+    <p class="note">Photo prise chez Ride On Distribution. Essai possible sur rendez-vous.</p>
   </div>
 </section>
 
