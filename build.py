@@ -137,6 +137,7 @@ def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
     <a href="{r}index.html#gamme">Modèles</a>
     <a href="{r}index.html#usages">Route ou terrain</a>
     <a href="{r}index.html#services">Services</a>
+    <a href="{r}index.html#custom">Custom</a>
     <a href="{utm(ROD + '/b2b', 'header')}">Revendeurs</a>
     <a class="hbtn" href="{utm(ROD + '/motos', 'header')}">Acheter</a>
   </nav>
@@ -160,6 +161,7 @@ def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
       <a href="{utm(ROD + '/contact', 'footer')}">Réserver un essai</a>
       <a href="{utm(ROD + '/pieces/79bike', 'footer')}">Pièces d'origine</a>
       <a href="{utm(ROD + '/sav', 'footer')}">SAV et atelier</a>
+      <a href="{r}index.html#custom">Peinture custom et montage</a>
     </div>
     <div>
       <p class="fh">Professionnels</p>
@@ -309,6 +311,24 @@ def home():
       <a class="btn" href="{utm(ROD + '/motos', 'services')}">Voir les prix et commander</a>
       <a class="btn ghost" href="{utm(ROD + '/contact', 'services-essai')}">Réserver un essai</a>
     </div>
+  </div>
+</section>
+
+<section id="custom" class="feat custom">
+  <img src="assets/img/custom-peinture.webp" alt="79Bike avec cadre peint sur mesure, dégradé turquoise et violet" loading="lazy">
+  <div class="fin">
+    <p class="kind k-perf">Atelier Ride On Distribution</p>
+    <h2>Peinture custom et montage à la carte</h2>
+    <p>Votre 79Bike ne ressemble à aucune autre. Choisissez les couleurs du cadre, unies ou en dégradé, puis composez votre moto pièce par pièce&nbsp;: suspensions, roues, pneus, éclairage et accessoires.</p>
+    <ul class="ticks">
+      <li>Peinture du cadre et des pièces aux couleurs de votre choix</li>
+      <li>Montage à la carte selon votre pratique, route ou terrain</li>
+      <li>Projet étudié avec vous et réalisé sur devis</li>
+    </ul>
+    <div class="ctas">
+      <a class="btn" href="{utm(ROD + '/contact', 'custom')}">Demander un devis</a>
+    </div>
+    <p class="note">Photo&nbsp;: 79Bike à cadre peint en dégradé turquoise et violet.</p>
   </div>
 </section>
 
