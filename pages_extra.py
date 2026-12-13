@@ -62,11 +62,11 @@ def parts_page():
 }})();
 </script>
 """
-    return page("Pièces d'origine 79Bike : trouver sa pièce par modèle", "Pièces détachées d'origine 79Bike pour Falcon Pro, Falcon GT, Falcon Lite, Lynx et Viper S : freinage, transmission, batterie, suspensions, roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
+    return page("Pièces détachées 79Bike d'origine : trouver sa pièce, livraison en France", "Pièces détachées d'origine 79Bike pour Falcon Pro, Falcon GT, Falcon Lite, Lynx et Viper S : freinage, transmission, batterie, suspensions, roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
 
 GUIDES = [
  ("avant-sortie", "Contrôles avant chaque sortie", "Les contrôles demandés par le manuel 79Bike avant de rouler. Cinq minutes qui évitent la plupart des pannes et des chutes.",
-  ["Pneus : pression de 2,3 kg (2,25 bar, soit 32,6 psi), contrôlée à froid au manomètre. Aucune coupure, aucun clou ni caillou planté.",
+  ["Pneus : pression entre 1,5 et 2,3 kg, contrôlée à froid au manomètre. Plus basse pour l'adhérence en tout-terrain, 2,3 kg (valeur du manuel 79Bike) sur route et sol dur. Aucune coupure, aucun clou ni caillou planté.",
    "Rayons : aucun rayon desserré. Si besoin, resserrez-les entre 4 et 6 N·m.",
    "Freins : avant et arrière freinent normalement et les durites ne sont pas abîmées.",
    "Chaîne : elle doit garder 1 à 2 cm de jeu. Si elle accroche, nettoyez le sable et graissez-la.",
