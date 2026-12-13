@@ -65,47 +65,66 @@ def parts_page():
     return page("Pièces d'origine 79Bike : trouver sa pièce par modèle", "Pièces détachées d'origine 79Bike pour Falcon Pro, Falcon GT, Falcon Lite, Lynx et Viper S : freinage, transmission, batterie, suspensions, roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
 
 GUIDES = [
- ("avant-sortie", "Contrôles avant chaque sortie", "5 minutes avant de rouler évitent la plupart des pannes et des chutes.",
-  ["Batterie chargée et bien verrouillée dans son logement.",
-   "Freins : les deux leviers sont fermes, sans course molle, et la moto ne roule pas leviers serrés.",
-   "Pneus : pression contrôlée à froid, pas de coupure ni de déformation.",
-   "Chaîne : ni sèche ni trop détendue, pas de maillon raide.",
-   "Serrages : guidon, roues et axes ne bougent pas.",
-   "Version homologuée L1e-B : phare, feu arrière, clignotants et klaxon fonctionnent, moto en mode route."],
-  None, ["79bike-brake-pads", "79bike-outer-tire", "79bike-chain"]),
- ("batterie", "Batterie : charger et stocker", "La batterie est la pièce la plus chère de la moto. Ces réflexes allongent sa durée de vie.",
-  ["Utilisez uniquement le chargeur d'origine.",
-   "Ne chargez pas sous 0 °C, ni juste après un roulage à pleine puissance : laissez la batterie refroidir environ 30 minutes.",
-   "Pour un stockage de plusieurs semaines, laissez la batterie entre 40 et 60 % et contrôlez son niveau une fois par mois.",
-   "Évitez de la laisser longtemps à 100 % ou complètement vide.",
-   "Rangez la moto au sec, à l'abri du gel et de la forte chaleur."],
-  "N'ouvrez jamais le pack batterie : c'est du 72 V, dangereux même moto éteinte. Toute intervention se fait en atelier.",
+ ("avant-sortie", "Contrôles avant chaque sortie", "Les contrôles demandés par le manuel 79Bike avant de rouler. Cinq minutes qui évitent la plupart des pannes et des chutes.",
+  ["Pneus : pression de 32,6 psi (225 kPa), contrôlée à froid au manomètre. Aucune coupure, aucun clou ni caillou planté.",
+   "Rayons : aucun rayon desserré. Si besoin, resserrez-les entre 4 et 6 N·m.",
+   "Freins : avant et arrière freinent normalement et les durites ne sont pas abîmées.",
+   "Chaîne : elle doit garder 1 à 2 cm de jeu. Si elle accroche, nettoyez le sable et graissez-la.",
+   "Accélérateur : il tourne sans à-coup et revient vite en position.",
+   "Guidon, roues et axes : rien ne bouge, rien ne vibre.",
+   "Fourche : tubes plongeurs propres, sans saleté ni fuite d'huile.",
+   "Batterie : charge suffisante pour votre sortie. Sur une version L1e-B, contrôlez aussi les feux, les clignotants et le klaxon, moto en mode route."],
+  None, ["79bike-outer-tire", "79bike-brake-pads", "79bike-chain"]),
+ ("calendrier", "Calendrier d'entretien", "Les intervalles indiqués dans les manuels 79Bike. Après une sortie tout-terrain intense, faites un contrôle complet sans attendre l'échéance.",
+  ["Premier contrôle entre 10 et 300 km : tension de chaîne, rayons, jeu de direction, serrage du guidon, réglage et étanchéité des suspensions.",
+   "Tous les 300 km ou chaque mois : serrage de toute la moto, tension de chaîne et de courroie (moteur, roues, freins, rayons).",
+   "Tous les 1 000 km ou tous les 3 mois : mêmes contrôles, plus le circuit haute intensité.",
+   "Tous les 2 000 km ou tous les 6 mois : entretien des amortisseurs avant et arrière, et du liquide de frein.",
+   "Fourche : nettoyage et contrôle à chaque sortie, entretien après 50 heures, révision complète toutes les 100 heures ou chaque année.",
+   "Pièces d'usure : plaquettes à changer quand la garniture fait moins de 1,5 mm ; pneus quand les crampons ont perdu les 2/3 de leur hauteur."],
+  "Faites ces contrôles moto éteinte : le manuel interdit toute intervention sous tension.",
+  ["79bike-brake-pads", "79bike-outer-tire", "79bike-chain"]),
+ ("batterie", "Batterie : charger et stocker", "La batterie est la pièce la plus chère de la moto. Voici les règles du constructeur.",
+  ["Chargez uniquement avec le chargeur d'origine, entre 0 et 35 °C, dans un endroit sec et aéré, sans rien poser sur le chargeur.",
+   "Ne chargez jamais sous 0 °C : attendez que la batterie revienne à température ambiante.",
+   "Ne laissez pas le chargeur branché sur le secteur plus de 6 heures, même s'il coupe tout seul en fin de charge.",
+   "Stockage longue durée : gardez la batterie entre 50 et 70 %, rechargez-la au moins une fois par mois, et rangez-la à l'intérieur, au-dessus de 0 °C.",
+   "Évitez de descendre régulièrement sous 10 % de charge.",
+   "Si la moto ne roule pas pendant plus d'un mois, coupez l'interrupteur de la batterie et refermez le cache de la prise de charge.",
+   "Odeur anormale, chaleur excessive ou charge qui n'aboutit jamais : arrêtez la charge et faites contrôler la moto."],
+  "N'ouvrez jamais le pack batterie : c'est du 72 V. Le démontage est interdit par le constructeur et fait perdre la garantie. Une batterie abîmée se rapporte au distributeur.",
   ["79bike-charger", "79bike-72v-35ah-battery", "79bike-72v-40ah-battery"]),
- ("freins", "Freins : contrôler et changer les plaquettes", "Des plaquettes usées allongent le freinage et abîment les disques.",
-  ["Regardez l'épaisseur de garniture sur chaque plaquette, à travers l'étrier. Quand elle devient très fine ou inégale, remplacez la paire.",
-   "Changez toujours les plaquettes par paire sur un même étrier.",
-   "Après le remontage, pompez plusieurs fois le levier avant de rouler, pour remettre les pistons en contact.",
-   "Rodez les plaquettes neuves par quelques freinages progressifs, à basse vitesse, sur un endroit dégagé.",
-   "Liquide de frein : DOT 4 sur les maîtres-cylindres 79Bike. Un levier spongieux signale une purge à faire."],
-  "La purge des freins et le remplacement d'un étrier ou d'une durite touchent directement à votre sécurité. En cas de doute, confiez-les à l'atelier.",
+ ("freins", "Freins : plaquettes et réglage", "Des plaquettes usées allongent le freinage et abîment les disques.",
+  ["Changez les plaquettes quand la garniture fait moins de 1,5 mm d'épaisseur. Remplacez toujours la paire d'un même étrier.",
+   "Garde au levier : 15 à 20 mm sur la Falcon Pro, 15 à 30 mm sur la Lynx (selon leurs manuels). Réglez-la si elle sort de cette plage.",
+   "Gardez disques et étriers propres : la boue, le sable et surtout l'huile réduisent fortement le freinage.",
+   "Après un remontage, pompez plusieurs fois le levier avant de rouler, puis testez chaque frein séparément à basse vitesse, sur un sol sec et plat.",
+   "Liquide de frein : DOT 4 sur les maîtres-cylindres 79Bike, à entretenir tous les 6 mois."],
+  "Si le freinage reste faible après nettoyage des disques, ou si le levier devient spongieux, ne roulez pas : la purge et le remplacement d'un étrier ou d'une durite se font en atelier.",
   ["79bike-brake-pads", "79bike-front-and-rear-brake-disc", "79bike-maitre-cylindre-frein"]),
- ("chaine", "Chaîne : nettoyer, graisser, régler", "Une chaîne entretenue roule en silence et use moins la couronne.",
-  ["Nettoyez la chaîne quand elle est encrassée de boue ou de sable, avec un dégraissant adapté et une brosse douce.",
-   "Graissez-la après chaque lavage et après une sortie sous la pluie, puis essuyez l'excédent.",
-   "Contrôlez sa tension, moto sur béquille : elle ne doit être ni tendue comme une corde, ni pendre vers le bras oscillant.",
-   "Remplacez la chaîne et la couronne ensemble quand les dents de la couronne sont pointues ou crochues."],
-  None, ["79bike-chain", "79bike-rear-sprocket", "79bike-chain-guard-for-replacement"]),
- ("lavage", "Laver sa moto électrique", "Une moto électrique se lave, mais pas n'importe comment.",
-  ["Lavez à l'eau claire et à l'éponge, ou avec un jet à faible pression.",
-   "Ne dirigez jamais un nettoyeur haute pression vers les connecteurs, l'écran, le contrôleur, le moteur ou les roulements.",
-   "Séchez la moto, puis graissez la chaîne.",
-   "Rechargez seulement quand la moto et la prise de charge sont sèches."],
+ ("chaine", "Chaîne, courroie et roues", "Une transmission bien réglée roule en silence et dure plus longtemps.",
+  ["Tension de chaîne : 10 à 20 mm de débattement de haut en bas.",
+   "Nettoyez la chaîne quand elle est pleine de boue ou de sable, puis graissez-la et essuyez l'excédent.",
+   "Courroie : réglée en usine, ne la retendez pas vous-même. Un léger bruit sur une courroie neuve est normal ; un peu de cire sur les flancs l'atténue.",
+   "Couples de serrage recommandés : 30 N·m pour l'axe central, 40 N·m pour l'écrou d'axe arrière. L'axe avant dépend de la fourche.",
+   "Remplacez chaîne et couronne ensemble quand les dents de la couronne deviennent pointues ou crochues."],
+  None, ["79bike-chain", "79bike-rear-sprocket", "79bike-falcon-pro-gt-motor-belt-for-replacement"]),
+ ("lavage", "Lavage et eau", "Une moto électrique se lave, mais avec quelques précautions.",
+  ["Retirez la batterie avant de laver la moto, comme le demande le manuel de la Falcon GT.",
+   "N'utilisez pas de nettoyeur haute pression sur la batterie ni sur les pièces électriques.",
+   "Ne traversez pas de passage d'eau plus profond que le centre des roues (20 cm conseillés au maximum).",
+   "Séchez la moto, graissez la chaîne, et ne chargez que lorsque la moto et la prise de charge sont sèches."],
   None, ["79bike-chain"]),
 ]
 
+CODES = [("E02","Défaut d'accélérateur"),("E03","Défaut de communication"),("E04","Protection contre la surintensité"),
+         ("E05","Sous-tension (batterie trop basse)"),("E06","Surtension"),("E07","Défaut du capteur moteur"),("E08","Protection rotor bloqué (Falcon Pro)")]
+
+MANUALS = [("Falcon Pro","manuel-79bike-falcon-pro.pdf","19 pages, 14 Mo"),("Falcon GT","manuel-79bike-falcon-gt.pdf","28 pages, 6 Mo"),("Lynx","manuel-79bike-lynx.pdf","15 pages, 12 Mo")]
+
 def maint_page():
     idx = {h: (t, img) for t, h, img in P}
-    nav = "".join(f"<a href='#{g[0]}'>{E(g[1])}</a>" for g in GUIDES)
+    nav = "".join(f"<a href='#{g[0]}'>{E(g[1])}</a>" for g in GUIDES) + "<a href='#codes'>Codes défaut</a><a href='#manuels'>Manuels PDF</a>"
     blocks = []
     for gid, title, lead, steps, warn, prods in GUIDES:
         lis = "".join(f"<li>{E(s)}</li>" for s in steps)
@@ -120,11 +139,23 @@ def maint_page():
     body = f"""
 <section class="phead">
   <h1>Entretien 79Bike</h1>
-  <p>Les gestes simples pour garder votre 79Bike fiable&nbsp;: contrôles, batterie, freins, chaîne et lavage. Pour tout ce qui touche à la sécurité ou au 72&nbsp;V, l'atelier Ride On Distribution s'en charge.</p>
+  <p>Les gestes et les réglages officiels pour garder votre 79Bike fiable, d'après les manuels constructeur&nbsp;: contrôles, calendrier d'entretien, batterie, freins, chaîne, codes défaut. Pour tout ce qui touche à la sécurité ou au 72&nbsp;V, l'atelier Ride On Distribution s'en charge.</p>
 </section>
 <div class="gwrap">
   <nav class="gnav" aria-label="Guides">{nav}<a class="btn sm" href="{utm(ROD + '/sav', 'entretien-nav')}">Atelier SAV</a></nav>
   <div class="glist">{''.join(blocks)}
+    <article class="guide" id="codes">
+      <h2>Codes défaut au tableau de bord</h2>
+      <p class="glead">Codes affichés par l'écran des 79Bike, d'après les manuels constructeur.</p>
+      <table class="codes"><tbody>{''.join(f"<tr><th scope='row'>{c}</th><td>{E(d)}</td></tr>" for c, d in CODES)}</tbody></table>
+      <p class="glead" style="margin-top:18px">Ce n'est pas une panne&nbsp;: la moto réduit d'elle-même sa puissance quand la batterie est faible (sous 15&nbsp;% environ) ou quand le moteur ou le contrôleur chauffe trop. Laissez refroidir ou rechargez.</p>
+      <p class="warn">Un code qui revient après redémarrage&nbsp;: arrêtez de rouler et contactez l'atelier. N'ouvrez ni la batterie, ni le contrôleur, ni le moteur, sous peine de perdre la garantie.</p>
+    </article>
+    <article class="guide" id="manuels">
+      <h2>Manuels d'utilisation officiels</h2>
+      <p class="glead">Les manuels constructeur 79Bike, en anglais, au format PDF.</p>
+      <div class="mans">{''.join(f"<a class='man' href='../manuels/{f}' download><strong>Manuel 79Bike {n}</strong><span>PDF, {s}</span></a>" for n, f, s in MANUALS)}</div>
+    </article>
     <div class="phelp">
       <div><h3>Une révision ou une réparation&nbsp;?</h3><p>L'atelier Ride On Distribution à Le Cuing (Toulouse Sud) entretient et répare les 79Bike avec des pièces d'origine.</p></div>
       <a class="btn" href="{utm(ROD + '/sav', 'entretien-atelier')}">Contacter l'atelier</a>

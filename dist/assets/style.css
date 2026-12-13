@@ -285,3 +285,10 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 @media (max-width:900px){.gwrap{grid-template-columns:1fr}.gnav{position:static;flex-direction:row;flex-wrap:wrap}}
 .part .btn{width:100%;text-align:center;line-height:1.2;padding:8px 12px}
 @media (max-width:600px){.pgrid{grid-template-columns:1fr 1fr;gap:10px}.pbody{padding:12px}.pbody h3{font-size:15px}.part .btn{font-size:13px;min-height:40px}.phelp{padding:22px}}
+.codes{border-collapse:collapse;width:100%;max-width:560px;border-top:1.5px solid var(--ink)}
+.codes th,.codes td{text-align:left;padding:12px 12px 12px 0;border-bottom:1px solid #e3e5e8}
+.codes th{width:90px;font-stretch:112%;font-weight:800;color:var(--violet)}
+.mans{display:flex;flex-wrap:wrap;gap:12px}
+.man{display:flex;flex-direction:column;gap:2px;border:1.5px solid #d7dade;border-radius:14px;padding:16px 20px;text-decoration:none;min-width:220px}
+.man:hover{border-color:var(--violet)}
+.man span{font-size:14px;color:var(--mute)}
