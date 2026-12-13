@@ -66,7 +66,7 @@ def parts_page():
 
 GUIDES = [
  ("avant-sortie", "Contrôles avant chaque sortie", "Les contrôles demandés par le manuel 79Bike avant de rouler. Cinq minutes qui évitent la plupart des pannes et des chutes.",
-  ["Pneus : pression de 32,6 psi (225 kPa), contrôlée à froid au manomètre. Aucune coupure, aucun clou ni caillou planté.",
+  ["Pneus : pression de 2,3 kg (2,25 bar, soit 32,6 psi), contrôlée à froid au manomètre. Aucune coupure, aucun clou ni caillou planté.",
    "Rayons : aucun rayon desserré. Si besoin, resserrez-les entre 4 et 6 N·m.",
    "Freins : avant et arrière freinent normalement et les durites ne sont pas abîmées.",
    "Chaîne : elle doit garder 1 à 2 cm de jeu. Si elle accroche, nettoyez le sable et graissez-la.",
