@@ -249,6 +249,10 @@ h2{font-size:clamp(34px,4.4vw,60px)}
 .mpick button[aria-pressed="true"],.cpick button[aria-pressed="true"]{border-color:var(--violet);background:#f1ecff}
 .cpick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .cpick button{padding:9px 16px;border-radius:99px}
+.psearch{margin:24px 0 16px}
+.psearch label{display:block;font-weight:650;font-size:15px;margin-bottom:8px}
+.psearch>div{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.psearch input{flex:1 1 260px;min-width:0;min-height:44px;border:1px solid var(--steel);border-radius:8px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--white)}
 .pcount{color:var(--mute);font-size:15px;margin-bottom:16px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .part{display:flex;flex-direction:column;border:1px solid #e3e5e8;border-radius:16px;overflow:hidden;background:#fff}

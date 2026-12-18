@@ -9,34 +9,47 @@ def parts_page():
     cbtns = "<button type='button' data-c='all' aria-pressed='true'>Toutes</button>" + "".join(
         f"<button type='button' data-c='{k}' aria-pressed='false'>{E(n)}</button>" for k, n, _ in CATS)
     cards = []
-    for title, handle, img in P:
+    # Entretien courant en premier, sans préjuger du stock ni de la popularité.
+    maintenance_handles = (
+        "79bike-brake-pads", "79bike-inner-tube", "79bike-outer-tire",
+        "79bike-chain", "79bike-rear-sprocket", "79bike-falcon-pro-gt-motor-belt-for-replacement",
+        "79bike-front-and-rear-brake-disc", "79bike-brake-hose",
+    )
+    rank = {handle: i for i, handle in enumerate(maintenance_handles)}
+    ordered = sorted(P, key=lambda item: rank.get(item[1], len(rank)))
+    for title, handle, img in ordered:
         ms = models(title)
         names = "Toute la gamme" if ms == ["all"] else ", ".join(dict.fromkeys(by_slug[s]["name"] for s in ms if s in by_slug))
         r = ref(title)
-        cards.append(f"""<article class="part" data-models="{' '.join(ms)}" data-cat="{category(title)}">
+        cards.append(f"""<article class="part" data-models="{' '.join(ms)}" data-cat="{category(title)}" data-search="{E(' '.join([title, names, handle, r]))}">
   <div class="pimg"><img src="{CDN}{img}&width=500" alt="{E(short(title))}" loading="lazy"></div>
   <div class="pbody">
     <h3>{E(short(title))}</h3>
     <p class="pfit">{E(names)}</p>
     {f'<p class="pref">Réf. {E(r)}</p>' if r else ''}
-    <a class="btn sm" href="{utm(ROD + '/product/' + handle, 'piece-' + handle)}">Acheter chez Ride On Distribution</a>
+    <a class="btn sm" href="{utm(ROD + '/product/' + handle, 'piece-' + handle)}">Voir le prix et la disponibilité</a>
   </div>
 </article>""")
     body = f"""
 <section class="phead">
   <h1>Pièces d'origine 79Bike</h1>
-  <p>Choisissez votre moto, puis la famille de pièces. Toutes les pièces sont d'origine 79Bike et s'achètent chez Ride On Distribution, distributeur officiel, avec expédition depuis la France.</p>
+  <p>Trouvez votre pièce d'origine par modèle, nom ou référence constructeur. Consultez le prix et la disponibilité à jour chez Ride On Distribution, distributeur officiel.</p>
 </section>
 <section class="pfind">
   <h2 class="step">1. Votre moto</h2>
   <div class="mpick" role="group" aria-label="Choisir votre moto">{mbtns}</div>
   <h2 class="step">2. Type de pièce</h2>
   <div class="cpick" role="group" aria-label="Choisir le type de pièce">{cbtns}</div>
+  <div class="psearch">
+    <label for="part-search">Recherche par nom de pièce ou référence constructeur</label>
+    <div><input id="part-search" type="search" placeholder="Ex. plaquettes, DMPEC0601" autocomplete="off">
+    <button id="part-reset" type="button" class="btn ghost sm">Réinitialiser</button></div>
+  </div>
   <p class="pcount" aria-live="polite"></p>
   <div class="pgrid">{''.join(cards)}</div>
   <div class="pempty" hidden>
-    <h3>Aucune pièce de ce type en ligne pour ce modèle</h3>
-    <p>Ride On Distribution peut la commander pour vous. Indiquez votre modèle et la pièce recherchée.</p>
+    <h3>Aucune pièce ne correspond à ces critères</h3>
+    <p>Essayez une autre référence ou réinitialisez les filtres. Vous pouvez aussi demander conseil à Ride On Distribution en indiquant votre modèle.</p>
     <a class="btn" href="{utm(ROD + '/contact', 'piece-introuvable')}">Demander une pièce</a>
   </div>
   <div class="phelp">
@@ -46,23 +59,33 @@ def parts_page():
 </section>
 <script>
 (function(){{
-  var m='all',c='all',parts=[].slice.call(document.querySelectorAll('.part')),cnt=document.querySelector('.pcount'),empty=document.querySelector('.pempty');
+  var m='all',c='all',parts=[].slice.call(document.querySelectorAll('.part')),cnt=document.querySelector('.pcount'),empty=document.querySelector('.pempty'),search=document.querySelector('#part-search'),reset=document.querySelector('#part-reset');
+  function norm(s){{return s.toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').trim();}}
   function apply(){{
-    var n=0;
-    parts.forEach(function(p){{var ms=p.dataset.models.split(' ');
-      var ok=(m==='all'||ms.indexOf(m)>-1||ms.indexOf('all')>-1)&&(c==='all'||p.dataset.cat===c);p.hidden=!ok;if(ok)n++;}});
-    cnt.textContent=n+(n>1?' pièces':' pièce');empty.hidden=n>0;
+    var n=0,tokens=norm(search.value).split(/\\s+/).filter(Boolean);
+    parts.forEach(function(p){{
+      var ms=p.dataset.models.split(' '),haystack=norm(p.dataset.search||'');
+      var ok=(m==='all'||ms.indexOf(m)>-1||ms.indexOf('all')>-1)&&(c==='all'||p.dataset.cat===c)&&tokens.every(function(t){{return haystack.indexOf(t)>-1;}});
+      p.hidden=!ok;if(ok)n++;
+    }});
+    cnt.textContent=n+(n===1?' pièce':' pièces');empty.hidden=n>0;
   }}
   function bind(sel,attr,set){{var b=[].slice.call(document.querySelectorAll(sel));
     b.forEach(function(x){{x.addEventListener('click',function(){{b.forEach(function(y){{y.setAttribute('aria-pressed',y===x)}});set(x.dataset[attr]);apply();
       if(attr==='m')history.replaceState(null,'',x.dataset.m==='all'?location.pathname:'#'+x.dataset.m);}})}});return b;}}
-  var mb=bind('.mpick button','m',function(v){{m=v}});bind('.cpick button','c',function(v){{c=v}});
+  var mb=bind('.mpick button','m',function(v){{m=v}}),cb=bind('.cpick button','c',function(v){{c=v}});
+  search.addEventListener('input',apply);
+  reset.addEventListener('click',function(){{
+    search.value='';
+    mb[0].click();cb[0].click();
+    search.focus();
+  }});
   var h=location.hash.slice(1);if(h){{mb.forEach(function(x){{if(x.dataset.m===h)x.click()}})}}
   apply();
 }})();
 </script>
 """
-    return page("Pièces détachées 79Bike d'origine : trouver sa pièce, livraison en France", "Pièces détachées d'origine 79Bike pour Falcon Pro, Falcon GT, Falcon Lite, Lynx et Viper S : freinage, transmission, batterie, suspensions, roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
+    return page("Pièces détachées 79Bike : Falcon, Lynx, Viper S", "Trouvez vos pièces d'origine 79Bike par moto et référence : freins, transmission, batterie, suspensions et roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
 
 GUIDES = [
  ("avant-sortie", "Contrôles avant chaque sortie", "Les contrôles demandés par le manuel 79Bike avant de rouler. Cinq minutes qui évitent la plupart des pannes et des chutes.",

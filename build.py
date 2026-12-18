@@ -110,7 +110,7 @@ def buy_url(m):
 def buy_label(m):
     return "Acheter chez Ride On Distribution" if m.get("handle") else "Demander le prix à Ride On Distribution"
 
-def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
+def page(title, desc, body, path, depth=0, jsonld=None, cls="", image_url=None):
     r = "../" * depth
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>' if jsonld else ""
     return f"""<!DOCTYPE html>
@@ -123,11 +123,15 @@ def page(title, desc, body, path, depth=0, jsonld=None, cls=""):
 <link rel="canonical" href="{SITE}/{path}">
 <meta property="og:title" content="{E(title)}">
 <meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="{SITE}/assets/img/hero-m.webp">
+<meta property="og:url" content="{SITE}/{path}">
+<meta property="og:image" content="{E(image_url or SITE + '/assets/img/hero-m.webp')}">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="79Bike France">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{E(title)}">
+<meta name="twitter:description" content="{E(desc)}">
+<meta name="twitter:image" content="{E(image_url or SITE + '/assets/img/hero-m.webp')}">
 <link rel="alternate" hreflang="fr-FR" href="{SITE}/{path}">
 <link rel="alternate" hreflang="x-default" href="{SITE}/{path}">
 <meta name="geo.region" content="FR">
@@ -224,10 +228,11 @@ def home():
   </picture>
   <div class="hshade"></div>
   <div class="hin">
-    <h1>Électrique. Léger. Sans compromis.</h1>
+    <h1>Motos électriques 79Bike en France</h1>
     <p>Toute la gamme 79Bike en France&nbsp;: motos électriques tout-terrain et homologuées route, dès 14&nbsp;ans avec le permis AM.</p>
     <div class="ctas">
       <a class="btn" href="#gamme">Voir les modèles</a>
+      <a class="btn ghost light" href="pieces/">Trouver mes pièces</a>
       <a class="btn ghost light" href="{utm(ROD + '/contact', 'hero-essai')}">Réserver un essai</a>
     </div>
   </div>
@@ -397,8 +402,8 @@ def home():
           "itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{SITE}/modeles/{m['slug']}.html","name":fullname(m)} for i,m in enumerate(M)]}
     ld = [ld, {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q, a in FAQ]},
           {"@context":"https://schema.org","@type":"WebSite","name":"79Bike France","url":SITE+"/","inLanguage":"fr-FR","publisher":{"@type":"Organization","name":"Ride On Distribution","url":"https://www.rideondistribution.com"}}]
-    return page("79Bike France : motos électriques 79Bike, distributeur officiel Ride On Distribution",
-                "Toute la gamme 79Bike en France : Falcon Pro, Falcon GT, Falcon Lite, Lynx, Viper S, Y-VOLT Surge V. Versions terrain ou homologuées L1e-B, permis AM dès 14 ans.",
+    return page("79Bike France : motos électriques, modèles et pièces",
+                "Découvrez les Falcon Pro, GT, Lite, Lynx et Viper S : motos électriques homologuées ou tout-terrain, pièces d’origine et essais chez Ride On Distribution.",
                 body, "", 0, ld, "home")
 
 def model(m):
@@ -428,7 +433,7 @@ def model(m):
     <p class="note">Caractéristiques annoncées par le constructeur. L'autonomie dépend du mode, du terrain et du poids du pilote.</p>
   </div>
   <aside class="buycard" aria-label="Acheter">
-    <p class="bk">Disponible en France</p>
+    <p class="bk">Prix et disponibilité chez Ride On Distribution</p>
     <h2>{E(full)}</h2>
     <p class="usage">{E(m['usage'])}</p>
     <p class="colors"><span>Coloris</span>{E(m['colors'])}</p>
@@ -448,10 +453,11 @@ def model(m):
 <div class="sticky"><span>{E(full)}</span><a class="btn" href="{buy_url(m)}">{buy_label(m)}</a></div>
 """
     ld = {"@context":"https://schema.org","@type":"Product","name":full,"brand":{"@type":"Brand","name":m.get('brand','79Bike')},
-          "description":m["pitch"],"image":[f"{SITE}/assets/img/cut-{m['slug']}.webp"]+[IU(u) for u in m["imgs"][1:]],"url":f"{SITE}/modeles/{m['slug']}.html",
-          "offers":{"@type":"Offer","url":(f"{ROD}/product/{m['handle']}" if m.get("handle") else ROD + "/contact"),"availability":"https://schema.org/InStock","seller":{"@type":"Organization","name":"Ride On Distribution","url":"https://www.rideondistribution.com"}}}
+          "description":m["pitch"],"image":[f"{SITE}/assets/img/cut-{m['slug']}.webp"]+[IU(u) for u in m["imgs"][1:]],"url":f"{SITE}/modeles/{m['slug']}.html"}
+    # Site informatif : aucun prix ou stock figé. Les offres marchandes
+    # (prix et disponibilité Shopify) appartiennent à Ride On Distribution.
     ld = [ld, {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"79Bike France","item":SITE+"/"},{"@type":"ListItem","position":2,"name":"Modèles","item":SITE+"/#gamme"},{"@type":"ListItem","position":3,"name":full,"item":f"{SITE}/modeles/{m['slug']}.html"}]}]
-    return page(f"{full}{' homologuée' if cat(m)=='route' and 'L1e-B' not in full else ''} : fiche technique, essai et achat en France", f"{full} : {m['pitch']}", body, f"modeles/{m['slug']}.html", 1, ld, "model")
+    return page(f"{full}{' homologuée' if cat(m)=='route' and 'L1e-B' not in full else ''} : fiche technique et essai", f"{full} : {m['pitch']}", body, f"modeles/{m['slug']}.html", 1, ld, "model", image_url=IU(m["imgs"][0]))
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages_extra.py")).read())
 
@@ -482,7 +488,7 @@ def main():
     urls = ["", "pieces/", "entretien/"] + [f"modeles/{m['slug']}.html" for m in M] + ["mentions-legales.html"]
     open(os.path.join(OUT, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{__import__('datetime').date.today().isoformat()}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+        "".join(f"  <url><loc>{SITE}/{u}</loc></url>\n" for u in urls) + "</urlset>\n")
     open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: ClaudeBot\nAllow: /\n\nUser-agent: PerplexityBot\nAllow: /\n\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     open(os.path.join(OUT, ".nojekyll"), "w").write("")
     lines=["# 79Bike France", "", "> Site d'information sur la gamme de motos électriques 79Bike en France, édité par Ride On Distribution (R.O.D GROUP SAS), distributeur officiel 79Bike en France, en Espagne et au Portugal. Achats, essais et demandes revendeurs : https://www.rideondistribution.com/fr", "", "## Modèles"]
