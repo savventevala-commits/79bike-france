@@ -85,7 +85,7 @@ def parts_page():
 }})();
 </script>
 """
-    return page("Pièces détachées 79Bike d'origine : trouver sa pièce, livraison en France", "Pièces détachées d'origine 79Bike pour Falcon Pro, Falcon GT, Falcon Lite, Lynx et Viper S : freinage, transmission, batterie, suspensions, roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
+    return page("Pièces détachées 79Bike : Falcon, Lynx, Viper S", "Trouvez vos pièces d'origine 79Bike par moto et référence : freins, transmission, batterie, suspensions et roues. Achat chez Ride On Distribution.", body, "pieces/", 1, None, "sub")
 
 GUIDES = [
  ("avant-sortie", "Contrôles avant chaque sortie", "Les contrôles demandés par le manuel 79Bike avant de rouler. Cinq minutes qui évitent la plupart des pannes et des chutes.",
