@@ -224,10 +224,11 @@ def home():
   </picture>
   <div class="hshade"></div>
   <div class="hin">
-    <h1>Électrique. Léger. Sans compromis.</h1>
+    <h1>Motos électriques 79Bike en France</h1>
     <p>Toute la gamme 79Bike en France&nbsp;: motos électriques tout-terrain et homologuées route, dès 14&nbsp;ans avec le permis AM.</p>
     <div class="ctas">
       <a class="btn" href="#gamme">Voir les modèles</a>
+      <a class="btn ghost light" href="pieces/">Trouver mes pièces</a>
       <a class="btn ghost light" href="{utm(ROD + '/contact', 'hero-essai')}">Réserver un essai</a>
     </div>
   </div>
@@ -428,7 +429,7 @@ def model(m):
     <p class="note">Caractéristiques annoncées par le constructeur. L'autonomie dépend du mode, du terrain et du poids du pilote.</p>
   </div>
   <aside class="buycard" aria-label="Acheter">
-    <p class="bk">Disponible en France</p>
+    <p class="bk">Prix et disponibilité chez Ride On Distribution</p>
     <h2>{E(full)}</h2>
     <p class="usage">{E(m['usage'])}</p>
     <p class="colors"><span>Coloris</span>{E(m['colors'])}</p>
