@@ -9,9 +9,9 @@ SITE = "https://www.79bike-france.com"
 
 M = [
  dict(slug="falcon-gt", name="Falcon GT L1e-B", fam="Falcon", tag="Homologuée route", handle="79bike-falcon-gt-16000w",
-  pitch="Le modèle le plus puissant de la gamme : 16 000 W et 610 N·m en mode off-road, homologuée L1e-B pour la route.",
+  pitch="Le modèle le plus puissant de la gamme : 16 800 W et 610 N·m en mode off-road, homologuée L1e-B pour la route.",
   usage="Route à 45 km/h (L1e-B). Mode off-road jusqu'à 95 km/h réservé aux terrains privés.",
-  specs=[("Catégorie","L1e-B (cyclomoteur)"),("Moteur","16 000 W crête"),("Couple","610 N·m"),("Batterie","72 V / 40 Ah (≈ 2,9 kWh), IP67"),
+  specs=[("Catégorie","L1e-B (cyclomoteur)"),("Moteur","16 800 W crête"),("Couple","610 N·m"),("Batterie","72 V / 40 Ah (≈ 2,9 kWh), IP67"),
          ("Charge","3 à 4 h"),("Vitesse","45 km/h route · 95 km/h off-road (terrain privé)"),("Autonomie","Jusqu'à 120 km selon usage"),
          ("Poids","69 kg batterie incluse"),("Hauteur de selle","820 mm"),("Freins","Disques 220 mm AV/AR"),
          ("Fourche","FastAce réglable (précharge, détente, compression)"),("Pneus","AV 70/100-19 · AR 90/90-18")],
@@ -83,7 +83,7 @@ M = [
   imgs=["https://79bike.com/cdn/shop/files/main-9.jpg","https://79bike.com/cdn/shop/files/main-3-t.jpg","https://79bike.com/cdn/shop/files/main-2-t.jpg","https://79bike.com/cdn/shop/files/main-13.jpg"]),
 ]
 
-KEYS = {'falcon-pro-off-road': [('10 kW', 'puissance crête'), ('59 kg', 'poids'), ('120 km', 'autonomie max')], 'falcon-pro-l1e-b': [('45 km/h', 'sur route, permis AM'), ('10 kW', 'en mode terrain privé'), ('59 kg', 'poids')], 'falcon-gt': [('16 kW', 'puissance crête'), ('610 N·m', 'couple'), ('69 kg', 'poids')], 'falcon-lite': [('8 kW', 'puissance crête'), ('63 kg', 'poids'), ('80 km', 'autonomie max')], 'lynx': [('12 kW', 'moteur central'), ('40 Ah', 'batterie 72 V'), ('90 km/h', 'vitesse max')], 'lynx-l1e-b': [('45 km/h', 'sur route, permis AM'), ('12 kW', 'en mode terrain privé'), ('40 Ah', 'batterie 72 V')], 'viper-s': [('3,5 kW', 'moteur'), ('48 V', 'batterie 25 Ah'), ('Ados', 'pensée pour débuter')], 'y-volt-surge-v': [('35 kW', 'puissance crête'), ('948 N·m', 'couple'), ('110 km/h', 'vitesse max')]}
+KEYS = {'falcon-pro-off-road': [('10 kW', 'puissance crête'), ('59 kg', 'poids'), ('120 km', 'autonomie max')], 'falcon-pro-l1e-b': [('45 km/h', 'sur route, permis AM'), ('10 kW', 'en mode terrain privé'), ('59 kg', 'poids')], 'falcon-gt': [('16,8 kW', 'puissance crête'), ('610 N·m', 'couple'), ('69 kg', 'poids')], 'falcon-lite': [('8 kW', 'puissance crête'), ('63 kg', 'poids'), ('80 km', 'autonomie max')], 'lynx': [('12 kW', 'moteur central'), ('40 Ah', 'batterie 72 V'), ('90 km/h', 'vitesse max')], 'lynx-l1e-b': [('45 km/h', 'sur route, permis AM'), ('12 kW', 'en mode terrain privé'), ('40 Ah', 'batterie 72 V')], 'viper-s': [('3,5 kW', 'moteur'), ('48 V', 'batterie 25 Ah'), ('Ados', 'pensée pour débuter')], 'y-volt-surge-v': [('35 kW', 'puissance crête'), ('948 N·m', 'couple'), ('110 km/h', 'vitesse max')]}
 ORG = {"@context":"https://schema.org","@type":"MotorcycleDealer","name":"Ride On Distribution","legalName":"R.O.D GROUP SAS",
   "url":"https://www.rideondistribution.com","description":"Distributeur officiel 79Bike et Y-VOLT en France, en Espagne et au Portugal : vente de motos électriques, pièces d'origine, atelier SAV.",
   "address":{"@type":"PostalAddress","streetAddress":"22 rue de la Carrère","postalCode":"31210","addressLocality":"Le Cuing","addressCountry":"FR"},
@@ -245,7 +245,7 @@ def home():
     <h2>Falcon GT, la plus puissante est homologuée</h2>
     <p>Sur route, elle roule à 45&nbsp;km/h avec le permis AM, dès 14&nbsp;ans&nbsp;: carte grise, plaque et assurance comme un 50&nbsp;cm³. Sur terrain privé, son mode off-road libère 16&nbsp;kW et 610&nbsp;N·m.</p>
     <dl class="figs light">
-      <div><dt>16 kW</dt><dd>en mode terrain privé</dd></div>
+      <div><dt>16,8 kW</dt><dd>en mode terrain privé</dd></div>
       <div><dt>610 N·m</dt><dd>couple</dd></div>
       <div><dt>72 V 40 Ah</dt><dd>batterie</dd></div>
     </dl>
